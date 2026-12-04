@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- sayfanin zoomu %100 olarak baslar -->
+    <title>Order &amp; Payment - KURUKLO</title> <!-- tarayici da acılan sekmenin adi -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ust bilgi kismi-->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">KURUKLO</a> <!-- marka logosu ile ana sayfaya donus icin -->
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Products</a> <!-- sag ustteki Products kismi -->
+                <a href="table.html" class="nav-link" id="cartNavLink">Cart</a> <!-- sag ustteki Cart kismi-->
+                <!-- buradaki cartNavLink sepette bulunan urun sayisini Cart (1) seklinde gosteren main.js deki js kodu icin -->
+                <a href="form.html" class="nav-link active">Order &amp; Payment</a> <!-- sag ustteki Order & Payment kismi-->
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content"> <!-- ana icerik (main) -->
+        <div class="container">
+            <div class="page-header">
+                <h1>Order &amp; Payment Confirmation</h1>
+                <p class="page-subtitle">Enter your shipping and payment details to confirm your order.</p>
+            </div>
+            <!-- sepetboşsa form ekrani gizlenir, form ekrani gizliyken form.js buradaki hidden sinifini kaldiriyor iste. -->
+            <div id="emptyCartNotice" class="empty-state hidden">
+                <p>Your shopping cart is empty. Please add items to your cart before confirming an order.</p><br>
+                <a href="index.html" class="btn btn-primary">Browse Products</a> <!-- browse products tusu-->
+            </div>
+
+            <div id="confirmationBox" class="confirmation-box hidden"> <!-- siparis tamamlaninca form gizlenir ve
+            tamamlandi ekrani gelir-->
+                <h2>Order &amp; Payment Confirmed</h2>
+                <div id="confirmationDetails"></div>
+                <div class="detail-actions" style="margin-top: 16px;">
+                    <a href="index.html" class="btn btn-primary">Back to Products</a> <!-- back to products tusu -->
+                </div>
+            </div>
+            <!-- musteri bilgileri alindigi kisim -->
+            <div id="checkoutLayout" class="form-layout">
+                <form id="orderForm" class="order-form" novalidate> <!-- novalidate form.js deki hata mesajlarini cagirir-->
+                    <h2 class="form-section-title">1. Customer &amp; Shipping Information</h2>
+                    <!-- Ad Soyad ve E-posta satiri -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" class="form-control">
+                            <span class="error-text" id="fullNameError"></span> <!-- validation hatasi
+                            olusursa uyari metni bu span icine basilir -->
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emailInput">Email Address *</label>
+                            <input type="email" id="emailInput" name="email" class="form-control">
+                            <span class="error-text" id="emailError"></span>
+                        </div>
+                    </div>
+                    <!-- Telefon ve Sehir Satiri -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phoneInput">Phone Number *</label>
+                            <input type="tel" id="phoneInput" name="phone" class="form-control" maxlength="15" inputmode="numeric">
+                            <!-- inputmode="numeric" mobilde klavyenin sayilar seklinde direkt acilmasini saglar -->
+                            <span class="error-text" id="phoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cityInput">City *</label>
+                            <input type="text" id="cityInput" name="city" class="form-control">
+                            <span class="error-text" id="cityError"></span>
+                        </div>
+                    </div>
+                    <!-- Teslimat Adresi -->
+                    <div class="form-group">
+                        <label for="addressInput">Shipping Address *</label>
+                        <textarea id="addressInput" name="address" class="form-control" rows="3"></textarea>
+                        <span class="error-text" id="addressError"></span>
+                    </div>
+
+                    <h2 class="form-section-title">2. Payment Details</h2>
+                    <!-- Odeme Yontemi Secimi (Kredi Karti veya Kapida Odeme) -->
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="paymentMethod" value="Credit Card" checked>
+                                Credit Card
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="paymentMethod" value="Cash on Delivery">
+                                Cash on Delivery
+                            </label>
+                        </div>
+                        <span class="error-text" id="paymentError"></span>
+                    </div>
+                    <!-- "Cash on Delivery" secilirse kredi karti bilgileri kismi form.js tarafindan gizlenir.-->
+                    <div id="cardFields">
+                        <div class="form-group">
+                            <label for="cardNameInput">Cardholder Name *</label>
+                            <input type="text" id="cardNameInput" name="cardName" class="form-control">
+                            <span class="error-text" id="cardNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardNumberInput">Card Number *</label>
+                            <input type="text" id="cardNumberInput" name="cardNumber" class="form-control" maxlength="19" inputmode="numeric">
+                            <!-- maks 19 karakter 16 hane ve 3 bosluk seklinde sinir koyduk ve yine inputmode numeric-->
+                            <span class="error-text" id="cardNumberError"></span>
+                        </div>
+                        <!-- Son Kullanma Tarihi ve Guvenlik Kodu (CVV) -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExpiryInput">Expiry Date (MM/YY) *</label>
+                                <input type="text" id="cardExpiryInput" name="cardExpiry" class="form-control" maxlength="5">
+                                <!-- ay/yil seklinde girilmesi icin ayarli maks 5 hane.-->
+                                <span class="error-text" id="cardExpiryError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardCvvInput">CVV *</label>
+                                <input type="password" id="cardCvvInput" name="cardCvv" class="form-control" maxlength="3" inputmode="numeric">
+                                <!-- type="password": ile cvv yildiz yildiz gorunecek gizli sekilde. Ayrica maks uzunluk 3 ve inputmode numeric -->
+                                <span class="error-text" id="cardCvvError"></span>
+                            </div>
+                        </div>
+                    </div>
+                <!-- burasi order note opsiyonel zaten -->
+                    <div class="form-group">
+                        <label for="notesInput">Order Notes (Optional)</label>
+                        <input type="text" id="notesInput" name="notes" class="form-control">
+                    </div>
+                <!-- siparisi tamamlama ve sepete geri donme tuslari -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Confirm Order &amp; Pay</button>
+                        <a href="table.html" class="btn btn-secondary">Back to Cart</a>
+                    </div>
+                </form>
+                <!-- siparis onaylandiktan sonraki ozet ekrani -->
+                <aside class="summary-box" aria-label="Order summary">
+                    <h2>Order Summary</h2>
+                    <div id="summaryItems" class="summary-items-list"></div>
+                    <div class="summary-line">
+                        <span>Total Items</span>
+                        <span id="summaryItemCount">0</span>
+                    </div>
+                    <div class="summary-line summary-total">
+                        <span>Total</span>
+                        <span id="summaryTotal">0 TL</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <!-- sayfanin en altindaki kısım (footer) -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>KURUKLO Clothing Store</span>
+        </div>
+    </footer>
+    <!-- yukleme sırası onemli boyle olmali-->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/form.js"></script>
+</body>
+</html>

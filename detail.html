@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- sayfa zoomu %100 olarak baslar-->
+    <title>Product Detail - KURUKLO</title> <!-- tarayici da acılan sekmenin adi -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ust bilgi kismi-->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">KURUKLO</a> <!-- marka logosu ile ana sayfaya donus icin -->
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Products</a> <!-- sag ustteki Products kismi -->
+                <a href="table.html" class="nav-link" id="cartNavLink">Cart</a> <!-- sag ustteki Cart kismi-->
+                <!-- buradaki cartNavLink sepette bulunan urun sayisini Cart (1) seklinde gosteren main.js deki js kodu icin -->
+                <a href="form.html" class="nav-link">Order &amp; Payment</a> <!-- sag ustteki Order & Payment kismi-->
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb"> <!-- burasi sol ustte headerin altindeki Prodcuts / Urun adi seklindeki yol
+           gosterici kisim-->
+                <a href="index.html">Products</a> / <span id="breadcrumbName">Product Detail</span> <!-- burasi da
+           Products / Urun adi yazmasi gereken yerde Urun adi neyse o yazsin diye. -->
+            </div>
+            <!-- urun detaylarini html icine yazmadik sadece bos container var. detail.js ile
+            id sine gore hangi urun gelecekse o basılıyor -->
+            <div id="detailContainer"></div>
+        </div>
+    </main>
+    <!-- sayfanin en altindaki kısım (footer) -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>KURUKLO Clothing Store</span>
+        </div>
+    </footer>
+
+    <!-- bu siralama onemli boyle olmali -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>

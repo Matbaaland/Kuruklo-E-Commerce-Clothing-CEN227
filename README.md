@@ -1,2 +1,5 @@
-# Kuruklo-E-Commerce-Clothing-CEN227
-That is our midterm project.
+2024555062 Gürbüz Kağan KURTOĞLU
+
+2025555402 Hatice Kübra Bolsüren
+
+2025555403 Kaan Arda ÇOLAKOĞLU

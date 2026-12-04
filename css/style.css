@@ -1,0 +1,894 @@
+/* tum elemanlarin varsayilan bosluklarini sifirlar, box-sizing ile padding ve border genisligin icinde kalir */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* sayfanin genel yazi tipi, arka plan rengi, yazi rengi ve satir yuksekligi burda ayarlaniyo */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #1f1f1f;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* linklerin rengi ust elemandan gelsin ve alt cizgisi olmasin diye */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* resimler blok olsun ve kutusundan disari tasmasin */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* icerigi ortalayan ve en fazla 1140px genislik veren ana cerceve */
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ust kisim (header) ve menu (nav) stilleri */
+.site-header {
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #ffffff;
+}
+
+/* logo ile menu linklerini yan yana dizip iki uca yasliyo, ekran kuculurse alta kaydiriyo */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* sol ustteki kuruklo marka yazisi, hepsi buyuk harf ve harf arasi acik */
+.brand {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* sag ustteki menu linklerinin yan yana dizildigi kisim */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* menudeki normal link gorunumu, altinda gorunmez cizgi var aktif olunca belli olsun diye */
+.nav-link {
+    font-size: 14px;
+    color: #555555;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+/* linkin ustune mouse gelince rengi koyulasir */
+.nav-link:hover {
+    color: #1f1f1f;
+}
+
+/* su an acik olan sayfanin linki kalinlasir ve altinda siyah cizgi cikar */
+.nav-link.active {
+    color: #1f1f1f;
+    font-weight: 600;
+    border-bottom-color: #1f1f1f;
+}
+
+/* ana icerik kismi, footer en alta itsin diye min-height verili */
+.main-content {
+    padding: 32px 0 56px;
+    min-height: calc(100vh - 130px);
+}
+
+/* sayfa basligi ve aciklamasinin alttan boslugu */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    color: #666666;
+    font-size: 14px;
+}
+
+/* filtre butonlari ve arama cubugunun oldugu ust arac cubugu */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+/* kategori filtre butonlarini yan yana tutan grup */
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* filtre butonlarinin normal hali */
+.filter-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #d4d4d4;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* filtre butonunun ustune gelince cercevesi koyulasir */
+.filter-btn:hover {
+    border-color: #1f1f1f;
+}
+
+/* secili olan filtre butonu siyah arka plan beyaz yazi olur */
+.filter-btn.active {
+    background-color: #1f1f1f;
+    color: #ffffff;
+    border-color: #1f1f1f;
+}
+
+/* arama kutusu ve secim kutularinin ortak stili */
+.search-input,
+.select-input {
+    padding: 7px 12px;
+    font-size: 14px;
+    border: 1px solid #d4d4d4;
+    background-color: #ffffff;
+    color: #1f1f1f;
+    font-family: inherit;
+}
+
+.search-input {
+    width: 240px;
+    max-width: 100%;
+}
+
+/* ana sayfadaki urun kartlari grid duzeni (3 sutunlu) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* tek bir urun karti, icindekiler yukaridan asagi dizili */
+.product-card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* urun resminin durdugu 3:4 oranli kutu, tasan kisimlari gizler */
+.card-image-box {
+    position: relative;
+    background-color: #eaeaea;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* resim kutuyu tamamen doldursun ve bozulmadan kirpilsin diye object-fit cover */
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* resim yuklenemezse yerine cikan yedek yazi alani */
+.image-fallback {
+    padding: 16px;
+    text-align: center;
+    color: #666666;
+    font-size: 13px;
+}
+
+.image-fallback strong {
+    display: block;
+    color: #333333;
+    margin-bottom: 4px;
+}
+
+/* kartin resim altindaki yazi kismi */
+.card-body {
+    padding-top: 10px;
+}
+
+/* urunun kategorisini gosteren kucuk ust yazi */
+.card-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: #777777;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+}
+
+/* urun adi ile sagindaki renk kutucugunu ayni satira koyar */
+.card-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f1f1f;
+}
+
+/* urun adinin ustune gelince alti cizilir */
+.card-title:hover {
+    text-decoration: underline;
+}
+
+/* karttaki renk kutusu ve yanindaki +sayi gostergesi (buton gibi tiklanabilir) */
+.card-color-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 1px 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    color: #555555;
+    flex-shrink: 0;
+}
+
+/* kucuk kare renk ornegi */
+.color-square {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1px solid #cccccc;
+    flex-shrink: 0;
+}
+
+/* urun fiyati */
+.card-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+/* arama veya sepet bos oldugunda cikan uyari kutusu */
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    border: 1px solid #e5e5e5;
+    color: #666666;
+}
+
+/* urun detay sayfasi stilleri */
+/* ustteki products / urun adi yol gostericisi */
+.breadcrumb {
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #666666;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+    color: #1f1f1f;
+}
+
+/* detay sayfasini solda resim sagda bilgiler olacak sekilde iki esit sutuna boler */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* detay sayfasindaki buyuk urun resim kutusu */
+.detail-image-box {
+    background-color: #eaeaea;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.detail-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* urun kodu (sku) yazisi */
+.detail-sku {
+    font-size: 12px;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+/* detay sayfasindaki urun basligi */
+.detail-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* detay sayfasindaki fiyat */
+.detail-price {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* urun aciklama metni */
+.detail-description {
+    color: #444444;
+    margin-bottom: 20px;
+}
+
+/* kumas kalip gibi urun ozelliklerinin alt alta durdugu cizgili bolum */
+.detail-specs {
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* her bir ozellik satiri solda baslik sagda deger olur */
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.spec-label {
+    color: #666666;
+}
+
+/* renk ve beden secim bolumleri */
+.option-section {
+    margin-bottom: 18px;
+}
+
+.option-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* renk ve beden butonlarinin siralandigi alan */
+.option-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* renk ve beden secenek butonlari */
+.option-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    background-color: #ffffff;
+    color: #1f1f1f;
+    border: 1px solid #cccccc;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.option-btn:hover {
+    border-color: #1f1f1f;
+}
+
+/* secilen renk veya beden siyah olur */
+.option-btn.selected {
+    border-color: #1f1f1f;
+    background-color: #1f1f1f;
+    color: #ffffff;
+}
+
+/* stokta olmayan bedenlerin ustu cizili ve soluk gorunur */
+.option-btn.out-of-stock {
+    color: #999999;
+    background-color: #f7f7f7;
+    text-decoration: line-through;
+}
+
+/* sepete ekle ve geri don butonlarinin oldugu satir */
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* adet secim kutusu genisligi */
+.qty-input {
+    width: 90px;
+}
+
+/* sepete urun eklenince altta cikan yesil bilgi kutusu */
+.cart-notice {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border: 1px solid #2e7d32;
+    background-color: #f4fbf4;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* sepet tablosundaki adet artirma azaltma kontrolleri */
+.cart-qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* arti ve eksi butonlari */
+.qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    color: #1f1f1f;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.qty-btn:hover {
+    border-color: #1f1f1f;
+}
+
+/* buton pasifse soluklasir ve tiklanmaz imlec cikar */
+.qty-btn:disabled {
+    color: #aaaaaa;
+    border-color: #e5e5e5;
+    cursor: not-allowed;
+}
+
+/* ortadaki adet sayisi */
+.qty-value {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* sepetten urun silme kirmizi yazi butonu */
+.btn-link-danger {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #b71c1c;
+    font-family: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* sepet tablosunun altindaki temizle ve toplam tutar satiri */
+.cart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cart-summary-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cart-totals {
+    font-size: 16px;
+}
+
+/* odeme sayfasindaki siparis ozeti urun listesi */
+.summary-items-list {
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+}
+
+/* ozetteki her bir urun satiri */
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+/* urun adi ve altindaki renk beden bilgisini alt alta koyar */
+.summary-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-item-info span {
+    color: #666666;
+    font-size: 12px;
+}
+
+/* siparis onaylaninca cikan urun listesi */
+.confirmation-items {
+    margin: 10px 0 12px 18px;
+    font-size: 14px;
+}
+
+/* genel buton stilleri */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #1f1f1f;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+}
+
+/* ana siyah buton */
+.btn-primary {
+    background-color: #1f1f1f;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #333333;
+}
+
+/* pasif kaldiginda gri gorunur */
+.btn-primary:disabled {
+    background-color: #999999;
+    border-color: #999999;
+    cursor: not-allowed;
+}
+
+/* ikincil beyaz buton */
+.btn-secondary {
+    background-color: #ffffff;
+    color: #1f1f1f;
+}
+
+.btn-secondary:hover {
+    background-color: #f5f5f5;
+}
+
+/* siparis ve odeme formu sayfasi */
+/* solda form 2 birim sagda siparis ozeti 1 birim yer kaplar */
+.form-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* formun dis cercevesi ve ic boslugu */
+.order-form {
+    border: 1px solid #e5e5e5;
+    padding: 24px;
+    background-color: #ffffff;
+}
+
+/* formdaki 1. ve 2. bolum basliklari */
+.form-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* ad soyad email gibi iki kutuyu yan yana koyan satir */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* her bir form input alani ve etiketi */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* yazi kutularinin genel gorunumu */
+.form-control {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 14px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    color: #1f1f1f;
+    font-family: inherit;
+}
+
+/* inputa tiklaninca kenarligi siyah olur */
+.form-control:focus {
+    outline: none;
+    border-color: #1f1f1f;
+}
+
+/* hatali giris yapilinca kenarligi kirmizi olur */
+.form-control.invalid {
+    border-color: #c62828;
+}
+
+/* validation hatasi oldugunda altta cikan kirmizi uyari yazisi */
+.error-text {
+    display: block;
+    font-size: 12px;
+    color: #c62828;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.helper-text {
+    display: block;
+    font-size: 12px;
+    color: #666666;
+    margin-top: 4px;
+}
+
+/* odeme yontemi radio butonlari */
+.radio-group {
+    display: flex;
+    gap: 20px;
+    padding: 6px 0;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* formun en altindaki gonder ve geri don butonlari */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* sag taraftaki siparis ozeti kutusu */
+.summary-box {
+    border: 1px solid #e5e5e5;
+    padding: 20px;
+    background-color: #fafafa;
+}
+
+.summary-box h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* ozet kutusundaki toplam urun ve tutar satirlari */
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 5px 0;
+    gap: 10px;
+}
+
+/* en alttaki toplam tutar satiri ustten cizgiyle ayrilir ve kalin yazilir */
+.summary-total {
+    border-top: 1px solid #d4d4d4;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* siparis tamamlaninca acilan yesil onay kutusu */
+.confirmation-box {
+    border: 1px solid #2e7d32;
+    background-color: #f4fbf4;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.confirmation-box h2 {
+    font-size: 18px;
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+
+.confirmation-box p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* js tarafindan elementleri gizlemek icin kullanilan sinif */
+.hidden {
+    display: none;
+}
+
+/* sepet ve stok tablosu sayfasi */
+/* ustteki 3 lu ozet karti gridi */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    border: 1px solid #e5e5e5;
+    padding: 16px;
+    background-color: #fafafa;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* tablo kucuk ekranda tasmasin diye yatay kaydirma veren dis kutu */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 36px;
+}
+
+/* sepet ve stok tablosu genel stili */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+}
+
+/* tablo baslik hucreleri gri arka planli ve tek satirda kalir */
+.data-table th {
+    background-color: #f5f5f5;
+    font-weight: 600;
+    font-size: 13px;
+    color: #333333;
+    white-space: nowrap;
+}
+
+/* tablodaki satirin ustune gelince hafif gri olur */
+.data-table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.table-link {
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+/* tablodaki renk listesi */
+.table-color-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.table-color-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.section-header-row h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* en alt kisim (footer) */
+.site-footer {
+    border-top: 1px solid #e5e5e5;
+    padding: 20px 0;
+    font-size: 13px;
+    color: #666666;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ekran boyutuna gore duzenleme (responsive) */
+/* tablet boyutunda urunler 2 sutun olur, detay ve form sayfalari alt alta duser */
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-layout,
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* telefon boyutunda urunler, form satirlari ve istatistik kartlari tek sutun olur */
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

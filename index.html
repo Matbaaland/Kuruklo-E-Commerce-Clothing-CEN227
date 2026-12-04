@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- sayfa zoomu %100 olarak baslar-->
+    <title>Products - KURUKLO</title> <!-- tarayici da acılan sekmenin adi -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand">KURUKLO</a> <!-- marka logosu ile ana sayfaya donus icin -->
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-link active">Products</a> <!-- sag ustteki Products kismi -->
+            <a href="table.html" class="nav-link" id="cartNavLink">Cart</a> <!-- sag ustteki Cart kismi-->
+            <!-- buradaki cartNavLink sepette bulunan urun sayisini Cart (1) seklinde gosteren main.js deki js kodu icin -->
+            <a href="form.html" class="nav-link">Order &amp; Payment</a> <!-- sag ustteki Order & Payment kismi-->
+        </nav>
+    </div>
+</header>
+
+<!-- ana icerik kismi (main). ana icerik basligi ve aciklama kismi yani.-->
+<main class="main-content">
+    <div class="container">
+        <div class="page-header">
+            <h1>Clothing Collection</h1>
+            <p class="page-subtitle">Browse everyday basics. Select an item to view details, color options, and stock availability.</p>
+        </div>
+
+        <!-- data.js deki her urunun kendi kategorisine gore suzulmesi icin filtre kısmı -->
+        <div class="toolbar">
+            <div class="filter-group" id="categoryFilters">
+                <button type="button" class="filter-btn active" data-category="All">All</button>
+                <button type="button" class="filter-btn" data-category="Tops">Tops</button>
+                <button type="button" class="filter-btn" data-category="Bottoms">Bottoms</button>
+                <button type="button" class="filter-btn" data-category="Outerwear">Outerwear</button>
+            </div>
+
+            <!-- arama cubugu list.js deki input eventi ile calısır-->
+            <input
+                    type="search"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search products"
+                    aria-label="Search products"
+            >
+        </div>
+<!-- urunler html icinde yok data.js deki urunler list.js tarafindan basilip goruntuleniyor-->
+        <div id="productGrid" class="product-grid"></div>
+    </div>
+</main>
+
+<!-- sayfanin en altindaki kısım (footer) -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>KURUKLO Clothing Store</span>
+    </div>
+</footer>
+
+<!-- yukleme sırası onemli boyle olmali-->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/list.js"></script>
+</body>
+</html>
