@@ -1,5 +1,5 @@
 2024555062 Gürbüz Kağan KURTOĞLU
 
-2025555402 Hatice Kübra Bolsüren
+2025555402 Hatice Kübra BOLSÜREN
 
 2025555403 Kaan Arda ÇOLAKOĞLU
